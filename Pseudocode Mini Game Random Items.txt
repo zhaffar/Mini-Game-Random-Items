@@ -1,0 +1,87 @@
+Pseudocode Mini Game Random Number Items
+Galih Isnaen Athif // 110022600019
+Muzhaffar Prawira Ghaza // 110022600087
+kelas JS1TI-26-REG-04
+
+----------------------------------------------------------------------------------
+program MiniGame_RandomNumberItems
+
+kamus
+    daftarBuah : array [1..5] of string
+    dataAngka  : array [1..3] of integer
+    dataBuah   : array [1..3] of string
+    gabungan   : array [1..6] of string
+    hasil      : array [1..3] of string
+    pilihan, nominal : string
+    i, idx     : integer
+    menang, inputValid : boolean
+
+algoritma
+    daftarBuah = ["mangga", "jeruk", "apel", "anggur", "alpukat"]
+    menang = false
+
+    // Loop utama program (berulang terus selama belum menang)
+    while not menang do
+
+        // 1. Loop validasi input pilihan user
+        inputValid = false
+        while not inputValid do
+            output("=== MINI GAME RANDOM ITEMS ===")
+            output("Pilih nominal:")
+            output("a.) 100.000")
+            output("b.) 300.000")
+            output("c.) 500.000")
+            output("Masukkan pilihan (a/b/c): ")
+            input(pilihan)
+            pilihan = toLowerCase(pilihan)
+
+            if pilihan == "a" then
+                nominal = "100.000"
+                inputValid = true
+            else if pilihan == "b" then
+                nominal = "300.000"
+                inputValid = true
+            else if pilihan == "c" then
+                nominal = "500.000"
+                inputValid = true
+            else
+                output("Input salah! Harap masukkan a, b, atau c saja.")
+            endif
+        endwhile
+
+        output("Kamu memilih: ", nominal)
+
+        // 2. List data integer acak (1 sampai 9) menggunakan looping
+        for i <- 1 to 3 do
+            dataAngka[i] = randomInt(1, 9)
+        endfor
+
+        // 3. List data string acak (buah) menggunakan looping
+        for i = 1 to 3 do
+            idx = randomInt(1, 5)
+            dataBuah[i] = daftarBuah[idx]
+        endfor
+
+        // 4. Gabungkan list integer & string, lalu ambil 3 data secara acak
+        for i <- 1 to 3 do
+            gabungan[i] = toString(dataAngka[i])
+            gabungan[i + 3] = dataBuah[i]
+        endfor
+
+        for i = 1 to 3 do
+            idx = randomInt(1, 6)
+            hasil[i] = gabungan[idx]
+        endfor
+
+        output("Hasil acak: ", hasil[1], "-", hasil[2], "-", hasil[3])
+
+        // 5. Percabangan hasil & kontrol loop utama
+        if hasil[1] == hasil[2] and hasil[2] == hasil[3] then
+            output("GACOR KANG")
+            menang = true
+        else
+            output("main lagi, kali ini menang deh!!")
+        endif
+
+    endwhile
+endprogram
